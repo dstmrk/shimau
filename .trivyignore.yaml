@@ -46,10 +46,12 @@
 # job log instead of disappearing.
 
 vulnerabilities:
-  # Compose 5.7.0 is the newest published, built with go1.26.10 and vendoring
-  # golang.org/x/net v0.60.0 (read from the amd64 and arm64 binaries). The fix
-  # is x/net 0.62.0. Remove this entry when a Compose release vendoring
-  # x/net >= 0.62.0 is published and the pin moves to it.
+  # The pin is Compose 5.7.0, vendoring golang.org/x/net v0.60.0. The fix is
+  # x/net 0.62.0. Re-checked 2026-12-09: the newest published release, 5.8.1
+  # (go1.27.4), still vendors x/net v0.60.0 (read from the amd64 binary's
+  # buildinfo), so no pin bump clears this yet. Remove this entry when a
+  # Compose release vendoring x/net >= 0.62.0 is published and the pin moves
+  # to it.
   - id: CVE-2026-78661 # x/net/html: DoS via crafted HTML input
     paths: ["usr/libexec/docker/cli-plugins/docker-compose"]
     statement: >-
@@ -57,4 +59,4 @@ vulnerabilities:
       Compose runs as a short-lived child of shimau for one named operation,
       listens on no port, and talks only to the Docker socket and to
       registries; shimau never hands it HTML.
-    expired_at: 2026-11-30
+    expired_at: 2027-01-15
