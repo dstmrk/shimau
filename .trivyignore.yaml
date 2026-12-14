@@ -46,12 +46,12 @@
 # job log instead of disappearing.
 
 vulnerabilities:
-  # The pin is Compose 5.7.0, vendoring golang.org/x/net v0.60.0. The fix is
-  # x/net 0.62.0. Re-checked 2026-12-09: the newest published release, 5.8.1
-  # (go1.27.4), still vendors x/net v0.60.0 (read from the amd64 binary's
-  # buildinfo), so no pin bump clears this yet. Remove this entry when a
-  # Compose release vendoring x/net >= 0.62.0 is published and the pin moves
-  # to it.
+  # The pin is Compose 5.8.1, vendoring golang.org/x/net v0.60.0. The fix is
+  # x/net 0.62.0. Re-checked 2026-12-14: 5.8.1 is the newest published release
+  # and still vendors x/net v0.60.0 (read from both the amd64 and the arm64
+  # binary's buildinfo), so no pin bump clears this yet. Remove this entry
+  # when a Compose release vendoring x/net >= 0.62.0 is published and the pin
+  # moves to it.
   - id: CVE-2026-78661 # x/net/html: DoS via crafted HTML input
     paths: ["usr/libexec/docker/cli-plugins/docker-compose"]
     statement: >-
