@@ -181,7 +181,13 @@ and suppress only the binary that has no fix. A week later CVE-2026-111943
 (stdlib, fixed in go1.26.10) turned every PR red at once, Dependabot's
 included, with both binaries affected; CLI 29.9.2 and Compose 5.6.1 were
 already published and both were go1.26.10, so the pin bump cleared it and
-three of the four suppressions went with it. The Debian layer scans
+three of the four suppressions went with it. In December 2026
+CVE-2026-116591 (`klauspost/compress` zstd DoS, fixed in 1.20.2) did the same
+to four Dependabot PRs at once: Compose 5.7.0 vendored 1.20.0, and 5.8.1,
+published days earlier, vendored 1.20.5 — the pin bump was the whole fix. A
+red image job on a Dependabot PR that touched no image input is a new CVE
+against the pins, not the bump; fix it once on its own branch, then update the
+Dependabot branches onto it. The Debian layer scans
 clean; everything that ever lived in this file was in a Go binary Docker built.
 
 **Check the pins before writing a suppression.** This is the rule the file was
