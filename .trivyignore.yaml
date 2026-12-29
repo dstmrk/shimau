@@ -60,3 +60,44 @@ vulnerabilities:
       listens on no port, and talks only to the Docker socket and to
       registries; shimau never hands it HTML.
     expired_at: 2027-01-15
+
+  # Published 2026-12, fixed in Go 1.27.5 (and x/net 0.64.0 for the first one).
+  # Checked 2026-12-28: Compose 5.8.1 is the newest release for amd64 and
+  # arm64, and both binaries are go1.27.4 with x/net v0.60.0, so no pin bump
+  # clears these yet. The CLI had four of them too; 29.10.2 (go1.27.5) fixed it.
+  # `govulncheck -mode=binary` finds the affected symbols in the plugin: the
+  # statements below argue exposure from the advisories, not from a call
+  # trace. Remove all five when a Compose release built with Go >= 1.27.5 is
+  # published and the pin moves to it.
+  - id: CVE-2026-97044 # net/http, x/net/idna: CPU use on overlong hostnames
+    paths: ["usr/libexec/docker/cli-plugins/docker-compose"]
+    statement: >-
+      Needs an invalid, very long Unicode hostname. Hostnames come from the
+      operator's own Compose files or from a registry they chose; the worst
+      case is one slow, short-lived child process.
+    expired_at: 2027-01-31
+  - id: CVE-2026-97048 # mime/multipart, net/http: allocations parsing forms
+    paths: ["usr/libexec/docker/cli-plugins/docker-compose"]
+    statement: >-
+      The affected code parses incoming form requests and multipart bodies.
+      Compose runs as a short-lived child of shimau and listens on no port.
+    expired_at: 2027-01-31
+  - id: CVE-2026-97049 # mime/multipart: header pinned in memory
+    paths: ["usr/libexec/docker/cli-plugins/docker-compose"]
+    statement: >-
+      Same code path as CVE-2026-97048: multipart parsing, which a client
+      that listens on no port is not asked to do.
+    expired_at: 2027-01-31
+  - id: CVE-2026-97050 # encoding/json: memory use on malicious JSON
+    paths: ["usr/libexec/docker/cli-plugins/docker-compose"]
+    statement: >-
+      Reachable, with limited effect: Compose decodes JSON from the Docker
+      socket and from registries the operator chose. A hostile registry could
+      inflate the memory of one short-lived child process.
+    expired_at: 2027-01-31
+  - id: CVE-2026-97053 # net/http: HTTPS request sent to an https:// proxy
+    paths: ["usr/libexec/docker/cli-plugins/docker-compose"]
+    statement: >-
+      Needs an https:// proxy configured in the client. shimau clears the
+      environment of its Compose children and passes no proxy variable.
+    expired_at: 2027-01-31
